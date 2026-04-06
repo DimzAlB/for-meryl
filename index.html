@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter & Relics</title>
+<link rel="stylesheet" href="books.css">
+</head>
+
+<body>
+
+<!-- LANDING PAGE -->
+<div id="landingPage">
+  <div class="banner">
+    <img src="logo.jfif" alt="Logo">
+    <h1>✨Book Shop Sale ✨</h1>
+    <p>Up to 50% OFF • Free Shipping Deals</p>
+    <h1>Welcome to Chapter & Relics Book Haven</h1>
+    <p>Explore worlds of mythology & legends</p>
+    <p>We mainly sell Greek mythology book references, mostly available.<br>
+    Planning to add more book categories soon.</p>
+  </div>
+
+  <!-- FEATURED ITEMS -->
+  <h2 class="section">🔥 Featured Books</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="pjoset.jpg" alt="Percy Jackson" width="150" height="150">
+      <h3>Percy Jackson Set</h3>
+      <p>₱1200 • 30% OFF ⭐4.7 | Sold 5000</p>
+    </div>
+    <div class="card">
+      <img src="toaset.jpg" alt="Apollo" width="150" height="150">
+      <h3>Trials of Apollo Set</h3>
+      <p>₱1000 • 25% OFF ⭐4.6 | Sold 4560</p>
+    </div>
+  </div>
+
+  <!-- VOUCHERS -->
+  <h2 class="section">🎟️ Vouchers</h2>
+  <div class="grid">
+    <div class="card">₱50% OFF (Min ₱500)</div>
+    <div class="card">₱40% OFF (Min ₱250)</div>
+    <div class="card">₱25% OFF (Min ₱150)</div>
+    <div class="card">₱10% OFF (Min ₱0)</div>
+    <div class="card">Free Shipping 100% OFF (Min ₱50+)</div>
+  </div>
+
+  <div class="center">
+    <button onclick="goToShop()">Proceed to Shop →</button>
+  </div>
+</div>
+
+<!-- MAIN SHOP -->
+<div id="mainShop" style="display:none;">
+
+  <div class="navbar">
+    <h2>📚 Chapter & Relics</h2>
+    <div class="links">
+      <a onclick="scrollToSection('home')">Home</a>
+      <a onclick="scrollToSection('products')">Products</a>
+      <a onclick="scrollToSection('about')">About</a>
+      <a onclick="goToPage('contact.html')">Contact</a>
+    </div>
+    <div class="nav-icons">
+      <button onclick="toggleFavorites()">❤️</button>
+      <button onclick="toggleCart()">🛒</button>
+    </div>
+  </div>
+
+  <section id="home"><h1>Home Section</h1></section>
+  <section id="products"><h1>Products Section</h1></section>
+  <section id="about"><h1>About Section</h1></section>
+
+  <center>
+    <input type="text" id="searchBar" placeholder="Search books..." onkeyup="searchProducts()">
+    <button>⌕</button>
+  </center>
+
+  <div class="categories">
+    <center>
+      <button onclick="filterCategory('all')">📦All📦</button>
+      <button onclick="filterCategory('percy')">🔱Percy Jackson📖</button>
+      <button onclick="filterCategory('apollo')">☀️The Trials of Apollo📖</button>
+      <button onclick="filterCategory('homer')">🪶Homer's Series🪶</button>
+      <button onclick="filterCategory('myth')">🕯️Greek Mythology🕯️</button>
+      <button onclick="filterCategory('accessories')">🛍️Accessories🛍️</button>
+    </center>
+  </div>
+
+  <div class="grid" id="productGrid"></div>
+
+  <div id="cartPanel" style="display:none; position:fixed; top:60px; right:20px; background:#fff; border:1px solid #ccc; border-radius:10px; padding:20px; min-width:250px; z-index:999; box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+    <h3>🛒 Cart</h3>
+    <div id="cartItems"><p>Cart is empty.</p></div>
+    <button onclick="toggleCart()" style="margin-top:10px;">Close ✕</button>
+  </div>
+
+</div>
+
+<!-- PRODUCT PAGE -->
+<div id="productPage" style="display:none;">
+  <button onclick="goBack()">← Back</button>
+  <div class="product-container">
+    <div class="images">
+      <img id="mainImage" class="main-img">
+      <div id="thumbs" class="thumbs"></div>
+    </div>
+    <div class="details">
+      <h2 id="pName"></h2>
+      <p class="price" id="pPrice"></p>
+      <p id="pDesc"></p>
+      <label>Quantity:</label>
+      <input type="number" id="qtyInput" value="1" min="1">
+      <br><br>
+      <button id="addCartBtn">Add to Cart</button>
+      <button id="buyNowBtn">Buy Now</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var favorites = [];
+var cart = [];
+var currentProduct = {};
+
+var products = [
+  {name:"Percy Jackson Set", price:1200, rating:4.7, sold:5000, category:"percy", images:["pjoset.jpg","book1pjo.jpg","book2pjo.jpg","book3pjo.jpg","book4pjo.jpg","book5pjo.jpg"], desc:"Percy Jackson whole set of 5 books from Book 1-5"},
+  {name:"Percy Jackson (Individual)", price:250, rating:4.9, sold:6000, category:"percy", images:["book1pjo.jpg"], desc:"Percy Jackson Book 1-5 individual purchase each (Not a set)"},
+  {name:"Trials of Apollo Set", price:1000, rating:4.6, sold:4560, category:"apollo", images:["toaset.jpg","toabook1.jpg","toabook2.jpg","toabook3.jpg","toabook4.jpg","toabook5.jpg"], desc:"The Trials of Apollo whole set of 5 Books 1-5"},
+  {name:"Trials of Apollo (Individual)", price:220, rating:4.7, sold:4980, category:"apollo", images:["toabook1.jpg"], desc:"The Trials of Apollo Book 1-5 individual purchase each (Not a set)"},
+  {name:"The Iliad", price:650, rating:4.5, sold:4230, category:"homer", images:["iliad1.jpg"], desc:"Homer's The Iliad - all about the Trojan war"},
+  {name:"The Odyssey", price:600, rating:4.5, sold:4000, category:"homer", images:["Odyssey1.jpg"], desc:"Homer's The Odyssey - the journey of Odysseus"},
+  {name:"Circe", price:700, rating:4.4, sold:4000, category:"myth", images:["circe.jpg"], desc:"Circe Book by Madeline Miller"},
+  {name:"Song of Achilles", price:750, rating:4.5, sold:4880, category:"myth", images:["Achilles.jpg"], desc:"Achilles story"},
+  {name:"Elektra", price:720, rating:4.3, sold:3799, category:"myth", images:["elektra.jpg"], desc:"Book by Jennifer Saint"},
+  {name:"A Thousand Ships", price:780, rating:4.4, sold:4000, category:"myth", images:["ships.jpg"], desc:"A Thousand Ships by Natalie Haynes"},
+  {name:"Bookmarks Set", price:200, rating:4.5, sold:3000, category:"accessories", images:["bookmarkset.jfif"], desc:"Bookmarks 10 pieces set"},
+  {name:"Bookmark Stickers", price:150, rating:4.5, sold:3000, category:"accessories", images:["stickers.webp"], desc:"Bookmark stickers set of 50 pieces"},
+  {name:"Highlighter Pens", price:120, rating:4.5, sold:4000, category:"accessories", images:["pens.jfif"], desc:"Highlighter pens set of 7 colored pieces"},
+  {name:"Highlighter Tapes", price:110, rating:4.5, sold:4500, category:"accessories", images:["tapes.jpg"], desc:"Highlighter stickers 10 colored pieces"},
+  {name:"Mini Book Organizer", price:300, rating:4.5, sold:4000, category:"accessories", images:["organizer.webp"], desc:"Mini Book Organizer to tidy up your Book collections"}
+];
+
+function displayProducts(list) {
+  var grid = document.getElementById("productGrid");
+  grid.innerHTML = "";
+  list.forEach(function(p) {
+    var realIndex = products.indexOf(p);
+    grid.innerHTML += '<div class="card" onclick="openProduct(' + realIndex + ')">' +
+      '<img src="' + p.images[0] + '" width="150" height="150">' +
+      '<h3>' + p.name + '</h3>' +
+      '<p class="price">P' + p.price + '</p>' +
+      '<p class="desc">' + p.desc + '</p>' +
+      '<p class="rating">* ' + p.rating + ' | Sold ' + p.sold + '</p>' +
+      '<button onclick="event.stopPropagation(); addFavorite(' + realIndex + ')">Heart</button>' +
+      '</div>';
+  });
+}
+
+function searchProducts() {
+  var value = document.getElementById("searchBar").value.toLowerCase();
+  var filtered = products.filter(function(p) { return p.name.toLowerCase().indexOf(value) !== -1; });
+  displayProducts(filtered);
+}
+
+function filterCategory(cat) {
+  if (cat === "all") displayProducts(products);
+  else displayProducts(products.filter(function(p) { return p.category === cat; }));
+}
+
+function addFavorite(i) {
+  if (favorites.indexOf(products[i]) === -1) {
+    favorites.push(products[i]);
+    alert("Added to favorites!");
+  }
+}
+
+function toggleFavorites() {
+  if (favorites.length === 0) {
+    alert("No favorites yet!");
+  } else {
+    displayProducts(favorites);
+  }
+}
+
+function addToCart(name, price, qty) {
+  qty = qty || 1;
+  var existing = null;
+  for (var i = 0; i < cart.length; i++) {
+    if (cart[i].name === name) { existing = cart[i]; break; }
+  }
+  if (existing) {
+    existing.qty += qty;
+  } else {
+    cart.push({name: name, price: price, qty: qty});
+  }
+  updateCart();
+  alert("Added " + qty + "x " + name + " to cart!");
+}
+
+function updateCart() {
+  var container = document.getElementById("cartItems");
+  container.innerHTML = "";
+  if (cart.length === 0) {
+    container.innerHTML = "<p>Cart is empty.</p>";
+    return;
+  }
+  var total = 0;
+  cart.forEach(function(item) {
+    var subtotal = item.price * item.qty;
+    total += subtotal;
+    container.innerHTML += "<p>" + item.name + " x" + item.qty + " - P" + subtotal + "</p>";
+  });
+  container.innerHTML += "<hr><p><strong>Total: P" + total + "</strong></p>";
+}
+
+function toggleCart() {
+  var panel = document.getElementById("cartPanel");
+  panel.style.display = panel.style.display === "none" ? "block" : "none";
+}
+
+function openProduct(i) {
+  currentProduct = products[i];
+  document.getElementById("mainShop").style.display = "none";
+  document.getElementById("productPage").style.display = "block";
+  document.getElementById("pName").innerText = currentProduct.name;
+  document.getElementById("pPrice").innerText = "P" + currentProduct.price;
+  document.getElementById("pDesc").innerText = currentProduct.desc;
+  document.getElementById("mainImage").src = currentProduct.images[0];
+  document.getElementById("qtyInput").value = 1;
+
+  document.getElementById("addCartBtn").onclick = function() {
+    var qty = parseInt(document.getElementById("qtyInput").value) || 1;
+    addToCart(currentProduct.name, currentProduct.price, qty);
+  };
+
+  document.getElementById("buyNowBtn").onclick = function() {
+    var qty = parseInt(document.getElementById("qtyInput").value) || 1;
+    var total = currentProduct.price * qty;
+    alert("Order placed! " + qty + "x " + currentProduct.name + " - Total: P" + total);
+  };
+
+  var thumbs = document.getElementById("thumbs");
+  thumbs.innerHTML = "";
+  currentProduct.images.forEach(function(img) {
+    thumbs.innerHTML += '<img src="' + img + '" onclick="changeImage(\'' + img + '\')" width="60">';
+  });
+}
+
+function changeImage(src) {
+  document.getElementById("mainImage").src = src;
+}
+
+function goBack() {
+  document.getElementById("productPage").style.display = "none";
+  document.getElementById("mainShop").style.display = "block";
+}
+
+function goToShop() {
+  document.getElementById("landingPage").style.display = "none";
+  document.getElementById("mainShop").style.display = "block";
+}
+
+function scrollToSection(id) {
+  document.getElementById(id).scrollIntoView({behavior: "smooth"});
+}
+
+function goToPage(page) {
+  window.location.href = page;
+}
+
+displayProducts(products);
+</script>
+
+</body>
+</html>

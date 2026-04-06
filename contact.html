@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Chapter & Relics</title>
+  <link rel="stylesheet" href="books.css">
+  <style>
+    .contact-wrapper {
+      max-width: 600px;
+      margin: 60px auto;
+      padding: 40px;
+      background: #c8ad7f;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+
+    .contact-wrapper h1 {
+      margin-bottom: 8px;
+    }
+
+    .contact-wrapper p {
+      margin-bottom: 24px;
+      color: #4a3728;
+    }
+
+    .contact-wrapper label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #3b2a1a;
+    }
+
+    .contact-wrapper input,
+    .contact-wrapper textarea {
+      width: 100%;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      border: 1px solid #a07850;
+      border-radius: 8px;
+      background: #f5ede0;
+      font-size: 15px;
+      color: #3b2a1a;
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+
+    .contact-wrapper textarea {
+      height: 140px;
+      resize: vertical;
+    }
+
+    .contact-wrapper button {
+      width: 100%;
+      padding: 12px;
+      background: #5c3d1e;
+      color: #f5ede0;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .contact-wrapper button:hover {
+      background: #3b2a1a;
+    }
+
+    .contact-info {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid #a07850;
+      color: #4a3728;
+    }
+
+    .contact-info p {
+      margin: 6px 0;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin: 30px 0 0 30px;
+      padding: 8px 16px;
+      background: #5c3d1e;
+      color: #f5ede0;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .back-btn:hover {
+      background: #3b2a1a;
+    }
+  </style>
+</head>
+<body>
+
+  <a class="back-btn" onclick="history.back()">← Back</a>
+
+  <div class="contact-wrapper">
+    <h1>📬 Contact Us</h1>
+    <p>Have a question or want to place a custom order? Send us a message and we'll get back to you!</p>
+
+    <label>Name</label>
+    <input type="text" id="contactName" placeholder="Your name">
+
+    <label>Email</label>
+    <input type="email" id="contactEmail" placeholder="your@email.com">
+
+    <label>Message</label>
+    <textarea id="contactMessage" placeholder="Write your message here..."></textarea>
+
+    <button onclick="sendMessage()">Send Message 📨</button>
+
+    <div class="contact-info">
+      <p>📧 chapterandrelics@gmail.com</p>
+      <p>📱 Facebook: Chapter & Relics Book Haven</p>
+      <p>🕐 Available: Mon–Sat, 9AM–6PM</p>
+    </div>
+  </div>
+
+  <script>
+    function sendMessage() {
+      let name = document.getElementById("contactName").value.trim();
+      let email = document.getElementById("contactEmail").value.trim();
+      let message = document.getElementById("contactMessage").value.trim();
+
+      if (!name || !email || !message) {
+        alert("Please fill in all fields! 😊");
+        return;
+      }
+
+      alert(`Thank you, ${name}! 📨 We received your message and will get back to you at ${email} soon!`);
+
+      document.getElementById("contactName").value = "";
+      document.getElementById("contactEmail").value = "";
+      document.getElementById("contactMessage").value = "";
+    }
+  </script>
+
+</body>
+</html>
